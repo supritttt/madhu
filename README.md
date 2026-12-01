@@ -1,6 +1,6 @@
-# A Little World Just for You
+# A Little World Called ASMITA
 
-A playful, retro-inspired little website made with React and Vite. It includes a looping background music player, a happy-thought jar, a date-idea generator, a cursor-following mascot with pop-up messages, and hidden letters.
+A playful four-page React and Vite website inside a Windows 95-inspired desktop. Explore a Y2K scrapbook of 12 photos, a camera-powered PhotoBooth, a photo editor, mini-games, music, and tiny surprises.
 
 ## Run it on your computer
 
@@ -20,16 +20,43 @@ A playful, retro-inspired little website made with React and Vite. It includes a
 
 5. Open the local address printed in the terminal (usually `http://localhost:5173`).
 
-To make a production build, run `npm run build`. To preview that build locally, run `npm run preview`.
+To check TypeScript, run `npm run typecheck`. To make a production build, run `npm run build`; preview it locally with `npm run preview`.
+
+## Install and use offline
+
+- Visit the production site over HTTPS (or localhost), then choose **Install app** in your browser. On iPhone or iPad, use Safari's **Share → Add to Home Screen**.
+- After the first online visit, the app shell and assets you visit are cached for later offline use. Large video and audio files are not cached.
+- The development server does not register the service worker; use `npm run build` and `npm run preview` to test installation and offline behavior locally.
 
 ## Explore it
 
+- Explore the desktop using its icons, windows, Start menu, and taskbar. Drag icons and windows; open an icon with a double-click on desktop or a single tap on touch screens.
+- Personalize the wallpaper, icon style and size, and desktop stickers. The setup is saved in your browser and can be shared with a link.
+- Use the in-site navigation to move between **Home**, **Scrapbook**, **Playroom**, and **Birthday**; browser back and forward work too.
+- Home features a photo of ASMITA; the Scrapbook contains all 12 gallery photos.
+- A softly blended, muted heart-bokeh video plays behind the page, with a still poster fallback for reduced-motion preferences.
+- Custom-drawn vector cat stickers are sprinkled through the main sections as lightweight decorations.
+- Five cat stickers hide their own sweet notes; find them all to unlock a bonus message.
+- The Playroom includes a happy-thought jar, date-idea generator, compliment vending machine, and a heart-catching game: catch five hearts in 10 seconds to win a tiny prize.
+- The scrapbook uses a hand-drawn gallery line, marker-yellow labels, warm paper tones, and chrome-inspired Y2K accents.
+- The scrapbook cards shuffle into place as you scroll; Pookie blinks, the happy-thought notes animate in, and buttons pop a tiny heart. Reduced-motion preferences are respected.
+- A live countdown points to December 20; the birthday surprise stays sealed until that date, then opens with a personal greeting, photo highlights, confetti, and the mixtape.
 - The supplied “Lovely” MP3 is the site's single background track. Tap the floating player, the cassette, or **play our song** to start it; it loops while you browse. Browsers require a tap before audio can play.
 - Pookie hides the first letter. Tap the mascot five times in a row to find it, then enter **Rohan** or **Suprit** (capitalization does not matter) to reveal the letter.
 - A second, much subtler letter is tucked away near the status strip: click the tiny sparkle in the top bar seven times to uncover it.
 - On desktop, Pookie follows the mouse, looks toward the pointer, and smiles when you hover or tap it. It pauses under the pointer so it is easy to click; on touch screens it stays in the corner.
-- Pick a note from the happy-thought jar, or tap Pookie for a sweet pop-up while exploring.
-- Use the date generator for a low-key activity idea; tap again to get a different suggestion.
 - Easter eggs: click the footer flower or top-left wordmark five times; tap Pookie five times to discover the hidden letter; click the tiny sparkle in the top status bar seven times for a second secret note; or enter the classic Konami Code for a color-party surprise.
 
-The interface respects reduced-motion preferences and can be used with a keyboard. The custom heart cursor is a visual touch; standard browser controls remain available.
+## Camera and photo editor
+
+- The Playroom PhotoBooth provides a live filtered camera preview and lets you create a single Polaroid or a four-photo strip.
+- The camera stays off until you turn it on. Camera access requires browser permission and a secure context (HTTPS or localhost). Captures stay on your device and are not uploaded.
+- The photo editor can open or drop in an image, apply and adjust Y2K filters, undo or redo edits, compare with the original, and export a full-resolution PNG or JPG. Editing happens in your browser.
+
+## Touch, motion, and privacy
+
+- On touch screens, desktop icons open with one tap; controls have press feedback, and scrollable panels support touch scrolling. On desktop, icons open with a double-click.
+- Page turns, photo reveals, and other small animations respect the system's reduced-motion preference.
+- The interface supports keyboard navigation, includes a skip-to-content link, and shows focus styles. The custom heart cursor is decorative; standard browser controls remain available.
+
+The background video is by [Denys Gromov on Pexels](https://www.pexels.com/video/romantic-heart-shaped-bokeh-at-night-30369883/) and is used under the [Pexels license](https://www.pexels.com/license/).

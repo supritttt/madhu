@@ -1,0 +1,4 @@
+Pixels.js is an image-filtering library by Silvia O'Dwyer.
+Upstream repository: https://github.com/silvia-odwyer/pixels.js
+Bundled from dist/Pixels.js. The upstream project provides its source under the
+Apache License, Version 2.0; see pixelsjs-LICENSE.txt for the full license text.
