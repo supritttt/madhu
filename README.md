@@ -1,6 +1,6 @@
 # A Little World Called ASMITA
 
-A playful four-page React and Vite website inside a Windows 95-inspired desktop. Explore a Y2K scrapbook of 12 photos, a camera-powered PhotoBooth, a photo editor, mini-games, music, and tiny surprises.
+A playful four-page React and Vite website inside a Windows 95-inspired desktop, styled in royal purple, white, and electric magenta. Explore a Y2K scrapbook of 12 photos, a camera-powered PhotoBooth, a photo editor, mini-games, music, and tiny surprises.
 
 ## Run it on your computer
 
@@ -30,21 +30,22 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 
 ## Explore it
 
-- Explore the desktop using its icons, windows, Start menu, and taskbar. Drag icons and windows; open an icon with a double-click on desktop or a single tap on touch screens.
+- Explore the desktop using its icons, windows, Start menu, and taskbar. ASMITA.exe starts closed; click its icon once to open it. Other icons open with a double-click on desktop or a single tap on touch screens.
 - Personalize the wallpaper, icon style and size, and desktop stickers. The setup is saved in your browser and can be shared with a link.
 - Use the in-site navigation to move between **Home**, **Scrapbook**, **Playroom**, and **Birthday**; browser back and forward work too.
 - Home features a photo of ASMITA; the Scrapbook contains all 12 gallery photos.
-- A softly blended, muted heart-bokeh video plays behind the page, with a still poster fallback for reduced-motion preferences.
+- The supplied video plays muted in a loop as a softly blurred, purple-magenta desktop wallpaper. Reduced-motion preferences use the static gradient wallpaper instead.
 - Custom-drawn vector cat stickers are sprinkled through the main sections as lightweight decorations.
 - Five cat stickers hide their own sweet notes; find them all to unlock a bonus message.
 - The Playroom includes a happy-thought jar, date-idea generator, compliment vending machine, and a heart-catching game: catch five hearts in 10 seconds to win a tiny prize.
-- The scrapbook uses a hand-drawn gallery line, marker-yellow labels, warm paper tones, and chrome-inspired Y2K accents.
+- The scrapbook uses a hand-drawn gallery line, the purple-white-magenta palette, and chrome-inspired Y2K accents.
 - The scrapbook cards shuffle into place as you scroll; Pookie blinks, the happy-thought notes animate in, and buttons pop a tiny heart. Reduced-motion preferences are respected.
 - A live countdown points to December 20; the birthday surprise stays sealed until that date, then opens with a personal greeting, photo highlights, confetti, and the mixtape.
 - The supplied “Lovely” MP3 is the site's single background track. Tap the floating player, the cassette, or **play our song** to start it; it loops while you browse. Browsers require a tap before audio can play.
 - Pookie hides the first letter. Tap the mascot five times in a row to find it, then enter **Rohan** or **Suprit** (capitalization does not matter) to reveal the letter.
 - A second, much subtler letter is tucked away near the status strip: click the tiny sparkle in the top bar seven times to uncover it.
 - On desktop, Pookie follows the mouse, looks toward the pointer, and smiles when you hover or tap it. It pauses under the pointer so it is easy to click; on touch screens it stays in the corner.
+- A purple-magenta tracker scans visible photos, cards, headings, and controls. Its reticle glides between elements with a dotted trail, rather than following the pointer; in the Photo Booth it stays subtle and tracks preview images instead of controls.
 - Easter eggs: click the footer flower or top-left wordmark five times; tap Pookie five times to discover the hidden letter; click the tiny sparkle in the top status bar seven times for a second secret note; or enter the classic Konami Code for a color-party surprise.
 
 ## Camera and photo editor
@@ -59,4 +60,4 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 - Page turns, photo reveals, and other small animations respect the system's reduced-motion preference.
 - The interface supports keyboard navigation, includes a skip-to-content link, and shows focus styles. The custom heart cursor is decorative; standard browser controls remain available.
 
-The background video is by [Denys Gromov on Pexels](https://www.pexels.com/video/romantic-heart-shaped-bokeh-at-night-30369883/) and is used under the [Pexels license](https://www.pexels.com/license/).
+The social-preview still in `public/asmita-bokeh-poster.jpg` is from [Denys Gromov on Pexels](https://www.pexels.com/video/romantic-heart-shaped-bokeh-at-night-30369883/) and is used under the [Pexels license](https://www.pexels.com/license/).

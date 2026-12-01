@@ -327,7 +327,7 @@ async function renderPhotoboothStrip(sources, frame, filterName) {
     context.font = 'bold 14px "Courier New", monospace';
     context.fillText(`PHOTO 0${index + 1} OF 04`, cardX + 30, cardY + cardHeight - 24);
     context.textAlign = 'right';
-    context.fillStyle = '#d23f91';
+    context.fillStyle = '#F000D8';
     context.font = '22px Georgia, serif';
     context.fillText('♡', cardX + cardWidth - 30, cardY + cardHeight - 22);
   });
@@ -1027,7 +1027,7 @@ function PhotoBooth() {
   );
 }
 
-const birthdayConfettiColors = ['#ed78b6', '#f9e89e', '#a97bc3', '#a9f1ba', '#9dc7f2'];
+const birthdayConfettiColors = ['#F000D8', '#35006F', '#FFFFFF'];
 const birthdayConfettiPieces = Array.from({ length: 36 }, (_, index) => index);
 const sitePages = ['home', 'scrapbook', 'playroom', 'birthday'];
 const pageLabels = {
@@ -1043,10 +1043,10 @@ const desktopPageApps = [
   { id: 'birthday', label: 'Birthday', page: 'birthday' },
 ];
 const desktopWallpaperOptions = [
-  { id: 'teal', label: 'Classic teal', swatch: 'linear-gradient(135deg, #008080, #006b70)' },
-  { id: 'bubblegum', label: 'Bubblegum skies', swatch: 'linear-gradient(135deg, #f8b8d7, #c8b7ee 58%, #9ad5d4)' },
-  { id: 'midnight', label: 'Midnight rave', swatch: 'linear-gradient(135deg, #17113f, #56236f 58%, #b14c91)' },
-  { id: 'chrome', label: 'Chrome dream', swatch: 'linear-gradient(135deg, #e8e7ef, #a5b6ca 50%, #f2b9d6)' },
+  { id: 'purple', legacyId: 'teal', label: 'Royal purple', swatch: 'linear-gradient(135deg, #35006F, #4B008B 58%, #F000D8)' },
+  { id: 'magenta', legacyId: 'bubblegum', label: 'Magenta glow', swatch: 'linear-gradient(135deg, #35006F, #F000D8 58%, #4B008B)' },
+  { id: 'night', legacyId: 'midnight', label: 'Violet night', swatch: 'linear-gradient(135deg, #24004A, #35006F 58%, #4B008B)' },
+  { id: 'white', legacyId: 'chrome', label: 'Purple on white', swatch: 'linear-gradient(135deg, #FFFFFF, #FFF0FD 50%, #F3E8FF)' },
 ];
 const desktopIconStyleOptions = [
   { id: 'classic', label: 'Pixel classic' },
@@ -1081,7 +1081,7 @@ function getDefaultDesktopIconPositions() {
 
 function getDefaultDesktopCustomization() {
   return {
-    wallpaper: 'teal',
+    wallpaper: 'purple',
     iconStyle: 'classic',
     iconSize: 'normal',
     iconPositions: getDefaultDesktopIconPositions(),
@@ -1142,9 +1142,9 @@ function loadDesktopCustomization() {
       : [];
 
     return {
-      wallpaper: desktopWallpaperOptions.some((option) => option.id === parsedLayout.wallpaper)
-        ? parsedLayout.wallpaper
-        : defaults.wallpaper,
+      wallpaper: desktopWallpaperOptions.find((option) => (
+        option.id === parsedLayout.wallpaper || option.legacyId === parsedLayout.wallpaper
+      ))?.id ?? defaults.wallpaper,
       iconStyle: desktopIconStyleOptions.some((option) => option.id === parsedLayout.iconStyle)
         ? parsedLayout.iconStyle
         : defaults.iconStyle,
@@ -1166,93 +1166,93 @@ function loadDesktopCustomization() {
 const desktopPixelArt = {
   start: (
     <g>
-      <path d="M3 4h12v10H3z" fill="#e84d50" />
-      <path d="M17 4h12v10H17z" fill="#59a9e8" />
-      <path d="M3 16h12v12H3z" fill="#54b96a" />
-      <path d="M17 16h12v12H17z" fill="#f3cb45" />
+      <path d="M3 4h12v10H3z" fill="#F000D8" />
+      <path d="M17 4h12v10H17z" fill="#FFFFFF" />
+      <path d="M3 16h12v12H3z" fill="#FFFFFF" />
+      <path d="M17 16h12v12H17z" fill="#F000D8" />
       <path d="M2 3h28v26H2z" fill="none" stroke="#222" strokeWidth="2" />
     </g>
   ),
   home: (
     <g>
-      <path d="M10 2h12v2h4v4h3v14h-3v4h-4v2H10v-2H6v-4H3V8h3V4h4z" fill="#24232c" />
-      <path d="M10 5h12v2h3v4h-4V9H9v2H6V7h4z" fill="#d9e2e8" />
-      <path d="M8 13h16v2H8zM7 17h18v2H7zM10 21h12v2H10z" fill="#58d5d0" />
-      <path d="M14 13h4v8h-4z" fill="#f3e8c3" />
-      <path d="M13 15h6v4h-6z" fill="#23202b" />
-      <path d="M5 10h4v3H5zM23 18h4v3h-4z" fill="#e58bc4" />
+      <path d="M10 2h12v2h4v4h3v14h-3v4h-4v2H10v-2H6v-4H3V8h3V4h4z" fill="#35006F" />
+      <path d="M10 5h12v2h3v4h-4V9H9v2H6V7h4z" fill="#FFFFFF" />
+      <path d="M8 13h16v2H8zM7 17h18v2H7zM10 21h12v2H10z" fill="#F000D8" />
+      <path d="M14 13h4v8h-4z" fill="#FFFFFF" />
+      <path d="M13 15h6v4h-6z" fill="#35006F" />
+      <path d="M5 10h4v3H5zM23 18h4v3h-4z" fill="#F000D8" />
     </g>
   ),
   scrapbook: (
     <g>
-      <path d="M4 4h22v24H4z" fill="#24232c" />
-      <path d="M7 6h17v18H7z" fill="#e8e5d7" />
-      <path d="M5 6h3v18H5z" fill="#e998c4" />
-      <path d="M10 9h11v8H10z" fill="#76c8d2" />
-      <path d="M10 18h11v2H10zM10 22h8v2h-8z" fill="#8073a9" />
-      <path d="M12 12h3v3h-3zM16 10h3v3h-3z" fill="#f2d164" />
-      <path d="M9 4h3v2H9zM15 4h3v2h-3zM21 4h3v2h-3z" fill="#24232c" />
+      <path d="M4 4h22v24H4z" fill="#35006F" />
+      <path d="M7 6h17v18H7z" fill="#FFFFFF" />
+      <path d="M5 6h3v18H5z" fill="#F000D8" />
+      <path d="M10 9h11v8H10z" fill="#F000D8" />
+      <path d="M10 18h11v2H10zM10 22h8v2h-8z" fill="#35006F" />
+      <path d="M12 12h3v3h-3zM16 10h3v3h-3z" fill="#35006F" />
+      <path d="M9 4h3v2H9zM15 4h3v2h-3zM21 4h3v2h-3z" fill="#35006F" />
     </g>
   ),
   playroom: (
     <g>
-      <path d="M3 11h5l3-4h10l3 4h5v15H3z" fill="#24232c" />
-      <path d="M5 13h22v10H5z" fill="#b9c9d6" />
-      <path d="M11 8h9l2 3H9z" fill="#f2d164" />
-      <path d="M11 15h10v8H11z" fill="#27242d" />
-      <path d="M13 17h6v4h-6z" fill="#67d5d4" />
-      <path d="M3 12h3v3H3zM26 12h2v3h-2zM7 25h18v2H7z" fill="#e88fbd" />
+      <path d="M3 11h5l3-4h10l3 4h5v15H3z" fill="#35006F" />
+      <path d="M5 13h22v10H5z" fill="#FFFFFF" />
+      <path d="M11 8h9l2 3H9z" fill="#F000D8" />
+      <path d="M11 15h10v8H11z" fill="#35006F" />
+      <path d="M13 17h6v4h-6z" fill="#F000D8" />
+      <path d="M3 12h3v3H3zM26 12h2v3h-2zM7 25h18v2H7z" fill="#F000D8" />
       <path d="M5 9h3v2H5z" fill="#fff" />
     </g>
   ),
   birthday: (
     <g>
-      <path d="M4 13h24v15H4z" fill="#24232c" />
-      <path d="M6 15h20v11H6z" fill="#e78ebd" />
-      <path d="M14 14h4v12h-4z" fill="#f6e8cb" />
-      <path d="M3 10h26v5H3z" fill="#24232c" />
-      <path d="M5 11h22v2H5z" fill="#f2d164" />
-      <path d="M14 5h4v6h-4z" fill="#65c6ca" />
-      <path d="M14 7h-5V4h3V2h3v3h2V2h3v2h3v3h-6v3h-3z" fill="#24232c" />
-      <path d="M11 5h3v3h-3zM18 5h3v3h-3z" fill="#e88fbd" />
+      <path d="M4 13h24v15H4z" fill="#35006F" />
+      <path d="M6 15h20v11H6z" fill="#F000D8" />
+      <path d="M14 14h4v12h-4z" fill="#FFFFFF" />
+      <path d="M3 10h26v5H3z" fill="#35006F" />
+      <path d="M5 11h22v2H5z" fill="#FFFFFF" />
+      <path d="M14 5h4v6h-4z" fill="#F000D8" />
+      <path d="M14 7h-5V4h3V2h3v3h2V2h3v2h3v3h-6v3h-3z" fill="#35006F" />
+      <path d="M11 5h3v3h-3zM18 5h3v3h-3z" fill="#F000D8" />
     </g>
   ),
   computer: (
     <g>
-      <path d="M2 4h28v19H2z" fill="#24232c" />
-      <path d="M5 7h22v13H5z" fill="#a9dfe0" />
-      <path d="M8 9h16v2H8zM8 12h10v2H8z" fill="#6d68a9" />
-      <path d="M13 23h6v4h-6zM9 27h14v2H9z" fill="#24232c" />
-      <path d="M6 8h3v3H6zM22 16h4v3h-4z" fill="#ed91c2" />
-      <path d="M5 21h22v2H5z" fill="#d2dae4" />
+      <path d="M2 4h28v19H2z" fill="#35006F" />
+      <path d="M5 7h22v13H5z" fill="#FFFFFF" />
+      <path d="M8 9h16v2H8zM8 12h10v2H8z" fill="#35006F" />
+      <path d="M13 23h6v4h-6zM9 27h14v2H9z" fill="#35006F" />
+      <path d="M6 8h3v3H6zM22 16h4v3h-4z" fill="#F000D8" />
+      <path d="M5 21h22v2H5z" fill="#FFFFFF" />
     </g>
   ),
   mixtape: (
     <g>
-      <path d="M3 7h26v19H3z" fill="#24232c" />
-      <path d="M6 10h20v11H6z" fill="#d0d5df" />
-      <path d="M9 12h14v7H9z" fill="#777391" />
-      <path d="M11 13h4v4h-4zM17 13h4v4h-4z" fill="#f1dfaa" />
-      <path d="M4 5h24v3H4zM6 23h20v2H6z" fill="#e88fbd" />
-      <path d="M8 22h3v3H8zM21 22h3v3h-3z" fill="#24232c" />
+      <path d="M3 7h26v19H3z" fill="#35006F" />
+      <path d="M6 10h20v11H6z" fill="#FFFFFF" />
+      <path d="M9 12h14v7H9z" fill="#35006F" />
+      <path d="M11 13h4v4h-4zM17 13h4v4h-4z" fill="#F000D8" />
+      <path d="M4 5h24v3H4zM6 23h20v2H6z" fill="#F000D8" />
+      <path d="M8 22h3v3H8zM21 22h3v3h-3z" fill="#35006F" />
     </g>
   ),
   readme: (
     <g>
-      <path d="M3 6h26v21H3z" fill="#24232c" />
-      <path d="M6 9h20v15H6z" fill="#e8e5d7" />
-      <path d="M6 10h20v2H6z" fill="#e88fbd" />
-      <path d="m6 12 10 8 10-8v4l-10 8-10-8z" fill="#70c8d1" />
-      <path d="M4 7h24v2H4zM4 25h24v2H4z" fill="#f2d164" />
+      <path d="M3 6h26v21H3z" fill="#35006F" />
+      <path d="M6 9h20v15H6z" fill="#FFFFFF" />
+      <path d="M6 10h20v2H6z" fill="#F000D8" />
+      <path d="m6 12 10 8 10-8v4l-10 8-10-8z" fill="#35006F" />
+      <path d="M4 7h24v2H4zM4 25h24v2H4z" fill="#F000D8" />
     </g>
   ),
   personalize: (
     <g>
-      <path d="M4 4h24v24H4z" fill="#24232c" />
-      <path d="M7 7h18v18H7z" fill="#d9e3eb" />
-      <path d="M9 9h8v8H9z" fill="#ed91c2" />
-      <path d="M19 9h4v4h-4zM19 15h4v4h-4zM9 19h8v4H9z" fill="#70c8d1" />
-      <path d="M11 11h4v4h-4z" fill="#f5d96a" />
+      <path d="M4 4h24v24H4z" fill="#35006F" />
+      <path d="M7 7h18v18H7z" fill="#FFFFFF" />
+      <path d="M9 9h8v8H9z" fill="#F000D8" />
+      <path d="M19 9h4v4h-4zM19 15h4v4h-4zM9 19h8v4H9z" fill="#35006F" />
+      <path d="M11 11h4v4h-4z" fill="#FFFFFF" />
     </g>
   ),
 };
@@ -1480,10 +1480,230 @@ function getCurrentPage() {
   return sitePages.includes(page) ? page : 'home';
 }
 
+function ElementTracker() {
+  const trackerRef = useRef(null);
+  const [targets, setTargets] = useState([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const tracker = trackerRef.current;
+    const site = tracker?.parentElement;
+    if (!tracker || !site) return undefined;
+
+    const selector = 'main h1, main h2, main .hero-photo, main .intro-card, main .photo-card, main .photobooth-camera-image, main .photobooth-camera-screen-preview, main .photobooth-filter.is-selected .photobooth-filter-swatch, main .photobooth-shot img, main .photobooth-strip-image, main button, main a[href^="#"]';
+    let frame = 0;
+    const refreshTargets = () => {
+      frame = 0;
+      const siteBounds = site.getBoundingClientRect();
+      const windowBounds = site.closest('.desktop-window-content')?.getBoundingClientRect();
+      const clip = {
+        left: Math.max(windowBounds?.left ?? 0, 0),
+        right: Math.min(windowBounds?.right ?? window.innerWidth, window.innerWidth),
+        top: Math.max(windowBounds?.top ?? 0, 0),
+        bottom: Math.min(windowBounds?.bottom ?? window.innerHeight, window.innerHeight),
+      };
+      const candidates = Array.from(site.querySelectorAll(selector)).filter((element) => {
+        const isPhotoBooth = element.closest('.photobooth-section');
+        if (!isPhotoBooth) return true;
+        if (element.classList.contains('photobooth-camera-image') && site.querySelector('.photobooth-camera-screen-preview')) {
+          return false;
+        }
+        return element.matches('.photobooth-camera-image, .photobooth-camera-screen-preview, .photobooth-filter-swatch, .photobooth-shot img, .photobooth-strip-image');
+      });
+      const nextTargets = candidates
+        .filter((element) => !candidates.some((parent) => parent !== element && parent.contains(element)))
+        .flatMap((element, index) => {
+          const style = window.getComputedStyle(element);
+          const bounds = element.getBoundingClientRect();
+          if (
+            style.display === 'none'
+            || style.visibility !== 'visible'
+            || Number(style.opacity) === 0
+            || bounds.width < 18
+            || bounds.height < 18
+            || bounds.right <= clip.left
+            || bounds.left >= clip.right
+            || bounds.bottom <= clip.top
+            || bounds.top >= clip.bottom
+          ) return [];
+
+          const isPhotoCard = element.classList.contains('photo-card');
+          const isPhotoBooth = Boolean(element.closest('.photobooth-section'));
+          const category = isPhotoBooth
+            ? element.classList.contains('photobooth-filter-swatch') ? 'FILTER' : 'PHOTO'
+            : isPhotoCard
+              ? 'PHOTO'
+              : element.classList.contains('hero-photo')
+                ? 'PORTRAIT'
+                : element.classList.contains('intro-card') || element.classList.contains('photobooth-card')
+                  ? 'CARD'
+                  : element.tagName;
+          const photoNumber = element.querySelector('.photo-number')?.textContent?.split('/')[0].trim();
+          return [{
+            id: `${category}-${index}`,
+            label: category === 'PHOTO' && photoNumber
+              ? `${category} ${photoNumber}`
+              : `${category} ${String(index + 1).padStart(2, '0')}`,
+            x: bounds.left - siteBounds.left,
+            y: bounds.top - siteBounds.top,
+            width: bounds.width,
+            height: bounds.height,
+            isPhotoBooth,
+          }];
+        });
+
+      setTargets((current) => {
+        const unchanged = current.length === nextTargets.length
+          && nextTargets.every((target, index) => {
+            const previous = current[index];
+            return previous
+              && previous.id === target.id
+              && Math.abs(previous.x - target.x) < 1
+              && Math.abs(previous.y - target.y) < 1
+              && Math.abs(previous.width - target.width) < 1
+              && Math.abs(previous.height - target.height) < 1;
+          });
+        return unchanged ? current : nextTargets;
+      });
+    };
+    const scheduleRefresh = () => {
+      if (!frame) frame = window.requestAnimationFrame(refreshTargets);
+    };
+
+    const mutationObserver = new MutationObserver(scheduleRefresh);
+    mutationObserver.observe(site, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'style'],
+    });
+    const resizeObserver = new ResizeObserver(scheduleRefresh);
+    resizeObserver.observe(site);
+    window.addEventListener('scroll', scheduleRefresh, true);
+    window.addEventListener('resize', scheduleRefresh);
+    site.addEventListener('pointermove', scheduleRefresh, { passive: true });
+    const refreshInterval = window.setInterval(scheduleRefresh, 100);
+    scheduleRefresh();
+
+    return () => {
+      mutationObserver.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('scroll', scheduleRefresh, true);
+      window.removeEventListener('resize', scheduleRefresh);
+      site.removeEventListener('pointermove', scheduleRefresh);
+      window.clearInterval(refreshInterval);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (targets.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % targets.length);
+    }, 1400);
+    return () => window.clearInterval(interval);
+  }, [targets.length]);
+
+  const activeTarget = targets.length ? targets[activeIndex % targets.length] : null;
+  const previousTarget = activeTarget && targets.length > 1
+    ? targets[(activeIndex - 1 + targets.length) % targets.length]
+    : null;
+  const trailPath = previousTarget && activeTarget
+    ? `M${previousTarget.x + previousTarget.width / 2} ${previousTarget.y + previousTarget.height / 2} Q${(previousTarget.x + activeTarget.x + previousTarget.width + activeTarget.width) / 2} ${(previousTarget.y + activeTarget.y + previousTarget.height + activeTarget.height) / 2 - 24} ${activeTarget.x + activeTarget.width / 2} ${activeTarget.y + activeTarget.height / 2}`
+    : '';
+
+  return (
+    <svg
+      ref={trackerRef}
+      className={`site-element-tracker${targets.length ? ' is-visible' : ''}`}
+      aria-hidden="true"
+    >
+      <path
+        className={`site-element-tracker-trail${activeTarget?.isPhotoBooth || previousTarget?.isPhotoBooth ? ' is-photo-booth' : ''}`}
+        d={trailPath}
+      />
+      {targets.map((target) => (
+        <g
+          key={target.id}
+          className={`site-element-tracker-target${target.isPhotoBooth ? ' site-element-tracker-target--photo-booth' : ''}`}
+          transform={`translate(${target.x} ${target.y})`}
+        >
+          <ellipse
+            className="site-element-tracker-blob"
+            cx={target.width / 2}
+            cy={target.height / 2}
+            rx={target.width / 2 + 11}
+            ry={target.height / 2 + 9}
+          />
+          <rect
+            className="site-element-tracker-box"
+            x="-4"
+            y="-4"
+            width={target.width + 8}
+            height={target.height + 8}
+            rx="3"
+          />
+          <path
+            className="site-element-tracker-corners"
+            d={`M0 11V0H11 M${target.width - 11} 0H${target.width}V11 M0 ${target.height - 11}V${target.height}H11 M${target.width - 11} ${target.height}H${target.width}V${target.height - 11}`}
+          />
+          <circle
+            className="site-element-tracker-dot"
+            cx={target.width / 2}
+            cy={target.height / 2}
+            r="2.5"
+          />
+          <text className="site-element-tracker-label" x="0" y="-8">{target.label}</text>
+        </g>
+      ))}
+      {activeTarget && (
+        <g
+          className={`site-element-tracker-target site-element-tracker-target--active${activeTarget.isPhotoBooth ? ' site-element-tracker-target--photo-booth' : ''}`}
+          style={{ transform: `translate(${activeTarget.x}px, ${activeTarget.y}px)` }}
+        >
+          <ellipse
+            className="site-element-tracker-blob"
+            cx={activeTarget.width / 2}
+            cy={activeTarget.height / 2}
+            rx={activeTarget.width / 2 + 15}
+            ry={activeTarget.height / 2 + 12}
+          />
+          <rect
+            className="site-element-tracker-box"
+            x="-6"
+            y="-6"
+            width={activeTarget.width + 12}
+            height={activeTarget.height + 12}
+            rx="4"
+          />
+          <path
+            className="site-element-tracker-corners"
+            d={`M0 13V0H13 M${activeTarget.width - 13} 0H${activeTarget.width}V13 M0 ${activeTarget.height - 13}V${activeTarget.height}H13 M${activeTarget.width - 13} ${activeTarget.height}H${activeTarget.width}V${activeTarget.height - 13}`}
+          />
+          <path
+            className="site-element-tracker-crosshair"
+            d={`M${activeTarget.width / 2 - 5} ${activeTarget.height / 2}h10m-5-5v10`}
+          />
+          <circle
+            className="site-element-tracker-dot"
+            cx={activeTarget.width / 2}
+            cy={activeTarget.height / 2}
+            r="3"
+          />
+          <text className="site-element-tracker-label" x="0" y="-10">{activeTarget.label}</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
 function App() {
   const [currentPage, setCurrentPage] = useState(getCurrentPage);
   const [websiteWindow, setWebsiteWindow] = useState({
-    open: true,
+    open: false,
     minimized: false,
     maximized: false,
     closing: false,
@@ -1494,7 +1714,7 @@ function App() {
     zIndex: 2,
   });
   const [utilityWindows, setUtilityWindows] = useState([]);
-  const [activeWindowId, setActiveWindowId] = useState('website');
+  const [activeWindowId, setActiveWindowId] = useState(null);
   const [selectedDesktopIcon, setSelectedDesktopIcon] = useState('');
   const [initialDesktopCustomization] = useState(loadDesktopCustomization);
   const [desktopWallpaper, setDesktopWallpaper] = useState(initialDesktopCustomization.wallpaper);
@@ -1681,6 +1901,10 @@ function App() {
   const openDesktopIcon = (id) => {
     const pageApp = desktopPageApps.find((app) => app.id === id);
     if (pageApp) {
+      if (pageApp.id === 'home') {
+        openWebsiteWindow(pageApp.page);
+        return;
+      }
       openUtilityWindow(`page-${pageApp.id}`);
       return;
     }
@@ -1814,7 +2038,7 @@ function App() {
       return;
     }
     setSelectedDesktopIcon(id);
-    if (window.matchMedia('(max-width: 760px), (any-pointer: coarse)').matches) {
+    if (id === 'home' || window.matchMedia('(max-width: 760px), (any-pointer: coarse)').matches) {
       openDesktopIcon(id);
     }
   };
@@ -2721,7 +2945,19 @@ function App() {
       }}
       onContextMenu={showDesktopContextMenu}
     >
-      <div className="desktop-wallpaper" aria-hidden="true" />
+      <div className="desktop-wallpaper" aria-hidden="true">
+        <video
+          className="desktop-wallpaper-video"
+          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+        >
+          <source src="/asmita-ambient-loop.mp4" type="video/mp4" />
+        </video>
+        <span className="desktop-wallpaper-tint" />
+      </div>
       <div className="desktop-status" aria-hidden="true">ASMITA.EXE · Y2K SYSTEM ONLINE</div>
       <div ref={desktopIconsElement} className="desktop-icons" role="group" aria-label="Desktop applications">
         {desktopPageApps.map((app) => (
@@ -2842,6 +3078,7 @@ function App() {
           </header>
           <div className="desktop-window-content">
     <div className={partyMode ? 'site party-mode' : 'site'} id="top" onClick={handleButtonClick}>
+      <ElementTracker />
       <a
         className="skip-link"
         href="#site-main"
@@ -3254,6 +3491,13 @@ function App() {
           <i /><i /><i /><i /><i />
         </span>
         <span className="music-loop" aria-label="Repeat enabled">↻</span>
+        <HiddenCatSticker
+          id="music"
+          placement="music"
+          variant="starry"
+          isFound={foundCats.includes('music')}
+          onFind={findHiddenCat}
+        />
       </aside>
 
       <div

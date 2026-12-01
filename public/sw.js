@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'asmita-pwa-';
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const APP_CACHE = `${CACHE_PREFIX}app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 60;
