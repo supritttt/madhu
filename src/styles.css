@@ -1763,7 +1763,7 @@ dialog { color: var(--ink); }
 @media (max-width: 760px) {
   .desktop-environment { min-height: 320px; }
   .desktop-status { display: none; }
-  .desktop-icons { --desktop-icon-width: 68px; --desktop-icon-height: 60px; inset: 0 auto 46px 0; width: 76px; overflow: visible; }
+  .desktop-icons { --desktop-icon-width: 68px; --desktop-icon-height: 60px; inset: 0 0 46px; width: auto; overflow: visible; }
   .desktop-icon { font-size: 7px; }
   .desktop-icon-art { width: 34px; height: 34px; font-size: 22px; }
   .desktop-window { min-width: 0; padding: 4px; border-radius: 9px; }

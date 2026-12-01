@@ -30,7 +30,7 @@ To check TypeScript, run `npm run typecheck`. To make a production build, run `n
 
 ## Explore it
 
-- Explore the desktop using its icons, windows, Start menu, and taskbar. ASMITA.exe starts closed; click its icon once to open it. Other icons open with a double-click on desktop or a single tap on touch screens.
+- Explore the desktop using its icons, windows, Start menu, and taskbar. On phones, touch and drag icons to move them, then tap to open. ASMITA.exe starts closed; click its icon once to open it. Other icons open with a double-click on desktop or a single tap on touch screens.
 - Personalize the wallpaper, icon style and size, and desktop stickers. The setup is saved in your browser and can be shared with a link.
 - Use the in-site navigation to move between **Home**, **Scrapbook**, **Playroom**, and **Birthday**; browser back and forward work too.
 - Home features a photo of ASMITA; the Scrapbook contains all 12 gallery photos.
